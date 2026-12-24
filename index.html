@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halvora</title>
+<meta name="description" content="Bitcoin auf einen Blick: Risk-Score, Charts und Marktzyklus.">
+<meta name="theme-color" content="#0e131a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Halvora">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#0e131a;color:#e7ebf2;font:17px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+iframe{position:fixed;left:0;width:100%;top:env(safe-area-inset-top,0px);height:calc(100% - env(safe-area-inset-top,0px));border:0;background:#0e131a}
+.full{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center;background:#0e131a;overflow:auto}
+.full img{width:min(64vw,300px);height:auto}
+p{margin:0;max-width:34ch;color:#b4bdcc}
+h1{margin:0;font-size:26px;line-height:1.2;max-width:18ch}
+button,a.b{font:inherit;font-weight:600;border:0;border-radius:12px;padding:13px 22px;background:#6ea8fe;color:#0e131a;cursor:pointer;text-decoration:none}
+a{color:#8b96a8;font-size:15px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main class="full" id="welcome" hidden>
+  <img src="logo.svg" alt="Halvora">
+  <h1>Hol dir Halvora auf den Home-Bildschirm</h1>
+  <p id="how"></p>
+  <button id="install" hidden>App installieren</button>
+  <button id="open">Im Browser öffnen</button>
+  <a id="imprint">Impressum</a>
+</main>
+<div class="full" id="wait" hidden><img src="logo.svg" alt="Halvora"><p id="note">Wird geöffnet …</p><button id="retry" hidden>Noch einmal versuchen</button></div>
+<script>
+// Adresse deiner Halvora-App bei Streamlit. Änderst du sie dort, ändere sie auch hier.
+const HALVORA = "https://halvora-fmcxd7qmqgyrczzm7l9eyp.streamlit.app";
+
+const $ = id => document.getElementById(id), ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/mac/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let frame, prompt;
+function start() {
+  $("welcome").hidden = true; $("wait").hidden = false; $("retry").hidden = true; $("note").textContent = "Wird geöffnet …";
+  if (!navigator.onLine) return offline();
+  if (frame) frame.remove();
+  frame = document.createElement("iframe");
+  frame.title = "Halvora"; frame.allow = "fullscreen; clipboard-write"; frame.src = HALVORA + "/?embed=true";
+  frame.onload = () => $("wait").hidden = true;
+  document.body.prepend(frame);
+  setTimeout(() => { if (!$("wait").hidden) $("note").textContent = "Halvora wacht gerade auf. Das kann etwas dauern."; }, 6000);
+}
+function offline() { $("note").textContent = "Du bist offline. Halvora braucht Internet für aktuelle Kurse."; $("retry").hidden = false; }
+$("open").onclick = $("retry").onclick = start;
+addEventListener("online", () => { if (!$("retry").hidden) start(); });
+$("imprint").href = HALVORA + "/impressum";
+$("how").textContent = ios ? "Öffne diese Seite in Safari, tippe auf Teilen und dann auf „Zum Home-Bildschirm“." :
+  /android/i.test(navigator.userAgent) ? "Tippe im Browser-Menü auf „App installieren“ oder „Zum Startbildschirm hinzufügen“." :
+  "Klick in Chrome oder Edge rechts in der Adressleiste auf das Installieren-Symbol. In Safari: Ablage, dann „Zum Dock hinzufügen“.";
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); prompt = e; $("install").hidden = false; });
+$("install").onclick = async () => { if (!prompt) return; prompt.prompt(); await prompt.userChoice; prompt = null; $("install").hidden = true; };
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (installed || location.search === "?app") start(); else $("welcome").hidden = false;
+</script>
+</body>
+</html>
