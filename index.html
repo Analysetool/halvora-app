@@ -39,7 +39,7 @@ a{color:#8b96a8;font-size:15px}
 <div class="full" id="wait" hidden><img src="logo.svg" alt="Halvora"><p id="note">Wird geöffnet …</p><button id="retry" hidden>Noch einmal versuchen</button></div>
 <script>
 // Adresse deiner Halvora-App bei Streamlit. Änderst du sie dort, ändere sie auch hier.
-const HALVORA = "https://halvora-fmcxd7qmqgyrczzm7l9eyp.streamlit.app";
+const HALVORA = "https://halvora.streamlit.app";
 
 const $ = id => document.getElementById(id), ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/mac/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
