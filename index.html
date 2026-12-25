@@ -66,5 +66,6 @@ $("install").onclick = async () => { if (!prompt) return; prompt.prompt(); await
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 if (installed || location.search === "?app") start(); else $("welcome").hidden = false;
 </script>
+<script src="speicher.js"></script>
 </body>
 </html>
