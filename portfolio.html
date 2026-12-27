@@ -1,0 +1,411 @@
+<!doctype html><meta charset="utf-8">
+<style>
+:root{--bg:#0e131a;--card:#121924;--line:#1f2835;--edge:#273142;--text:#e7ebf2;--mute:#8b96a8;--blue:#6ea8fe;--up:#3fb68b;--down:#ee7178}
+*{box-sizing:border-box}html,body{margin:0;background:transparent;color:var(--text);font:15px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;}html{overflow:hidden}
+[hidden]{display:none!important}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#root{padding:12px 2px 20px;position:relative}
+.b{border-radius:10px;padding:9px 15px;font-weight:600;border:1px solid #33405a;background:#161d27}.b:hover{border-color:var(--blue);color:var(--blue)}.b.x{background:var(--blue);border-color:var(--blue);color:#0b1220}.b.x.go{width:100%;margin-top:14px;padding:13px;font-size:16px;border-radius:12px}.b.x:hover{background:#8cbaff;color:#0b1220}.b:disabled{opacity:.4;cursor:default}
+.b.s{padding:6px 11px;font-size:13.5px;border-radius:8px}.b.r{color:var(--down)}.b.r:hover{border-color:var(--down)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{flex:1}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:10px;overflow:hidden}.seg button{padding:7px 13px;font-size:14px;color:var(--mute)}.seg button+button{border-left:1px solid var(--edge)}.seg button[aria-pressed=true]{background:#1b2a45;color:var(--blue);font-weight:600}
+.ic{width:38px;height:38px;border-radius:10px;border:1px solid var(--edge);display:grid;place-items:center;color:var(--mute)}.ic:hover{color:var(--text);border-color:var(--blue)}svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.big{font-size:clamp(32px,5.4vw,46px);font-weight:600;line-height:1.12;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.top{display:flex;flex-wrap:wrap;gap:12px 10px;align-items:flex-start;margin-bottom:16px}.st{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:8px;font-size:15px;font-variant-numeric:tabular-nums}.st span{color:var(--mute);margin-right:7px}.st b{font-weight:600}.st small{display:block;color:var(--mute);font-size:13px}
+.card{border:1px solid var(--edge);border-radius:16px;background:var(--card);padding:14px 16px}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-bottom:20px}.card h3{margin:0;font-size:16px;font-weight:600}
+.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--mute)}.warn{color:#f0b35a}
+#plot{position:relative;height:var(--plot,230px);margin-top:10px;touch-action:pan-y}#plot svg{width:100%;height:100%;display:block}#tip{position:absolute;top:0;pointer-events:none;background:#1a2433;border:1px solid #33405a;border-radius:9px;padding:6px 10px;font-size:13px;white-space:nowrap;box-shadow:0 6px 18px #0008}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:6px}.leg i{display:inline-block;width:16px;border-top:2.5px solid;vertical-align:middle;margin-right:6px}
+.don{display:flex;gap:16px;align-items:center;height:calc(100% - 38px)}.don svg{width:clamp(118px,42%,170px);height:auto;flex:none}.don ul{list-style:none;margin:0;padding:0;flex:1;min-width:0;font-size:14px}.don li{display:flex;gap:8px;align-items:center;padding:4px 0}.don li i{width:10px;height:10px;border-radius:3px;flex:none}.don li b{margin-left:auto;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}.don li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lo{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;color:#0e131a;box-shadow:0 0 0 1px #33405a;overflow:hidden}.lo img{width:30px;height:30px;display:block}
+.h,.a{display:grid;grid-template-columns:minmax(120px,1.4fr) 1fr 1fr 1fr minmax(84px,.9fr) 14px;gap:14px;align-items:center;text-align:right;font-variant-numeric:tabular-nums}.h{color:var(--mute);font-size:13px;padding:10px 6px 8px}.h button{padding:0;font-size:13px}.h button:hover{color:var(--text)}.h .on{color:var(--blue);font-weight:600}.by{display:flex;gap:6px}.by select{height:36px;border-radius:10px;border:1px solid var(--edge);background:#161d27;padding:0 8px;font-size:14px;max-width:150px}.by .ic{height:36px;width:36px;font-size:16px}.h>:first-child,.a>:first-child{text-align:left}
+.a{width:100%;padding:11px 6px;border-top:1px solid var(--line);min-height:58px}.a:hover{background:#141c28}.a b{white-space:nowrap;display:block;font-weight:600;line-height:1.3}.a small{display:block;font-size:13px;color:var(--mute);line-height:1.35}.a small.up{color:var(--up)}.a small.down{color:var(--down)}.bar2{height:5px;border-radius:3px;background:#223046;margin-top:6px;overflow:hidden}.bar2 i{display:block;height:100%;border-radius:3px;background:var(--blue)}.more{color:var(--mute);font-size:14px;padding:12px 6px;border-top:1px solid var(--line);width:100%;text-align:left}.more:hover{color:var(--blue)}details summary{cursor:pointer}details p{margin:6px 0 0}.a .n{display:flex;gap:11px;align-items:center;min-width:0}.a .n>div:last-child{min-width:0}.a .n small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a::after{content:"";width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);justify-self:center;margin-top:-4px}.a[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:4px}
+.det{padding:4px 6px 18px 47px;font-size:14px}.det .f{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:12px}.det .f b{font-weight:600}
+.t{display:grid;grid-template-columns:92px 1fr auto auto;gap:4px 14px;padding:9px 0;border-top:1px solid var(--line);align-items:center;font-variant-numeric:tabular-nums}.t .q{min-width:0}.t small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.t .v{text-align:right;white-space:nowrap}.t .e{display:flex;gap:2px}.t .e button{padding:7px;border-radius:7px;color:var(--mute)}.t .e button:hover{color:var(--text);background:#1d2633}.t .e svg{width:17px;height:17px}
+.tag{font-weight:600}.empty{text-align:center;padding:44px 20px}.empty p{max-width:46ch;margin:10px auto 20px;color:#b4bdcc}
+#veil{position:fixed;inset:0;background:#05080dd9;z-index:20;overflow:auto;display:flex;padding:16px;animation:in .16s}#dlg{position:relative;margin:auto;width:min(480px,100%);background:#131b27;border:1px solid #33405a;border-radius:20px;padding:18px 20px 20px;box-shadow:0 24px 70px #000d;animation:up .18s}@media(max-width:480px){.f2.when{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.f2.when input{font-size:16px!important}#dlg{padding:16px 16px 18px}}@keyframes in{from{opacity:0}}@keyframes up{from{transform:translateY(10px)}}@media(prefers-reduced-motion:reduce){#veil,#dlg{animation:none}}
+#dlg h2{margin:0;font-size:20px;font-weight:600}.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}label input{min-width:0}label{display:block;font-size:13px;color:var(--mute)}label input,label select,textarea{display:block;width:100%;margin-top:5px;height:44px;border-radius:10px;border:1px solid #33405a;background:#0e141d;color:var(--text);padding:0 12px;font-size:16px;outline-offset:0}
+textarea{height:110px;padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,monospace;resize:vertical}input::placeholder{color:#5f6b7d}input[type=datetime-local]{-webkit-appearance:none;appearance:none;color-scheme:dark;display:flex;align-items:center;line-height:42px;font-size:15px;padding-right:8px}input::-webkit-date-and-time-value{margin:0;text-align:left}
+.in{position:relative}.in>.b,.in>.seg{position:absolute;right:6px;bottom:6px}.in>.seg{border-radius:7px}.in>.seg button{padding:0 11px;height:30px}.in>.b.s{padding:5px 10px}.in:has(>:not(label):not([hidden])) input{padding-right:92px}.pick>.lo{position:absolute;left:9px;bottom:7px}.pick:has(>.lo) input{padding-left:50px;font-weight:600}
+#dlg details summary{font-size:14px;color:var(--mute);padding:2px 0}#dlg details summary:hover{color:var(--text)}#dlg details .f2{margin-top:8px}
+.kind{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0}.kind button{padding:10px 4px}.pick{position:relative}.pick ul{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);margin:0;padding:5px;list-style:none;background:#1a2433;border:1px solid #33405a;border-radius:12px;max-height:260px;overflow:auto;box-shadow:0 14px 34px #000b}.pick li{display:flex;gap:10px;align-items:center;padding:7px 9px;border-radius:8px;cursor:pointer}.pick li[aria-selected=true],.pick li:hover{background:#22304a}.pick li small{color:var(--mute)}
+.sum{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#0e141d;font-size:14.5px;min-height:46px}.err{color:var(--down)}.stack>*+*{margin-top:12px}
+#toast{position:absolute;left:50%;transform:translateX(-50%);z-index:30;background:#1f3357;border:1px solid var(--blue);border-radius:22px;padding:9px 16px;font-size:14px;display:flex;gap:12px;white-space:nowrap}#toast button{color:var(--blue);font-weight:600;padding:0}
+.note{font-size:13px;color:var(--mute);margin-top:18px}.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-left:4px solid #f0b35a;background:var(--card);border-radius:4px 12px 12px 4px;padding:11px 14px;margin-top:16px;font-size:14.5px}
+@media(max-width:739px){.st{flex:1 1 100%;margin-top:0}.top>.hv{flex:none}}
+@media(max-width:699px){.two{grid-template-columns:minmax(0,1fr)}.don{height:auto;margin-top:12px}.don svg{width:140px}}
+.spans{flex-wrap:nowrap}.spans .seg button{padding:7px 11px}
+@media(max-width:559px){.spans .seg button{padding:7px 8px;font-size:13px}.top .sp{flex:1 1 0;margin:0 -10px}.top>.x{flex:1 1 100%;padding:12px}.big{font-size:32px}.ic{width:36px;height:36px}.top .seg button{padding:7px 11px}.st{flex:1 1 100%;gap:2px 22px;margin-top:0}.top>.hv{flex:none}
+.h{display:none}.a{grid-template-columns:minmax(0,1fr) auto minmax(98px,auto) 12px;gap:10px}.a .w{display:none}.det{padding-left:6px}.b{padding:9px 13px}.t{grid-template-columns:1fr auto auto}.t .d{grid-column:1/-1;font-size:13px;color:var(--mute);margin-bottom:-4px}.lo,.lo img{width:28px;height:28px}}
+@media(min-width:560px){.only{display:none!important}}
+</style>
+<div id="root"></div>
+<script>
+const LIST = /*LIST*/, LOGO = /*LOGO*/, FX = /*FX*/;  // FX: [Tag seit 1970, US-Dollar je Euro], wöchentlich
+const HUES = /*HUES*/, REST = "#5d6a7e", DAY = 864e5, KEY = "halvora-portfolio", SHELL = "https://analysetool.github.io";
+const CHART = {"ÖL": "OEL", "S&P 500": "SPX", "NASDAQ": "NDX"}, TYPE = {buy: "Kauf", sell: "Verkauf", in: "Erhalten"};
+const ICON = {eye: '<path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', off: '<path d="M4 4l16 16M9.900 5.200A10 10 0 0 1 12 5c6.400 0 10 7 10 7a17 17 0 0 1-3.300 4M6.200 6.700A16 16 0 0 0 2 12s3.600 7 10 7a10 10 0 0 0 4.200-.9"/>',
+  save: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>', pen: '<path d="M4 20l1-4.500L16.500 4a2 2 0 0 1 3 3L8 18.500z"/>', bin: '<path d="M4 7h16M9 7V4.500h6V7M6 7l1 13h10l1-13"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>'};
+const icon = k => { const t = document.createElement("template"); t.innerHTML = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`; return t.content.firstChild; };
+const el = (tag, props = {}, ...kids) => { const {data, aria, ...p} = props, e = Object.assign(document.createElement(tag), p); for (const k in aria || {}) e.setAttribute(k === "role" ? k : "aria-" + k, aria[k]); e.append(...kids.flat().filter(x => x != null)); return e; };
+const $ = id => document.getElementById(id);
+
+// ---- Werte: Kürzel -> Name, Quelle, Börsenkürzel, Farbe, Gruppe
+const ASSET = {}; for (const [group, items] of Object.entries(LIST)) for (const [k, name, src, sym, color] of items) ASSET[k] = {name: {GOLD: "Gold, Feinunze", SILBER: "Silber, Feinunze", "ÖL": "Öl (WTI), Barrel", NASDAQ: "Nasdaq 100", "S&P 500": "S&P 500", "3SIL": "Silber 3x, WisdomTree"}[k] || name, src: src === "coinbase" ? "spot" : src, sym: k === "BTC" ? "BTCUSDT" : sym, color, group};
+Object.assign(ASSET, {EUR: {name: "Euro", src: "cash", color: "#7aa5e8", group: "Bargeld"}, USDC: {name: "USD Coin", src: "cash", color: "#4f8ef0", group: "Bargeld"}, USDT: {name: "Tether", src: "cash", color: "#4fae8b", group: "Bargeld"}});
+// Farben wie im Logo, dunkle Logos etwas aufgehellt, damit man sie auf dem Hintergrund sieht
+const TONE = {BTC: "#f7931a", ETH: "#627eea", SOL: "#27c4b4", HYPE: "#b5f5e3", AAVE: "#9c9cfc", PUMP: "#54cc84", KAS: "#5fae9b", SUI: "#4da2ff", RAY: "#7a4ff0", FET: "#c3cad6", WIF: "#b49c84", PENDLE: "#3b6ea8",
+  NASDAQ: "#0c9ccc", "S&P 500": "#a83246", MSTR: "#e4243c", ASST: "#9c9c9c", CRCL: "#84b4fc", GOLD: "#e4b43c", SILBER: "#b4b4cc", "3SIL": "#8fa3c7", "ÖL": "#c47f45", EUR: "#5f8dd3", USDC: "#2775ca", USDT: "#26a17b"};
+const hue = k => TONE[k] || (ASSET[k] && !ASSET[k].own && ASSET[k].color) || HUES[[...k].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % HUES.length];
+const asset = k => ASSET[k] ??= {name: k, src: "spot", sym: k + "USDT", color: "#9aa7b8", group: "Krypto", own: true};
+
+// ---- Speicher: im Browser des Besuchers, zusätzlich in der App-Hülle. Nichts geht an den Server.
+const BLANK = {v: 1, cur: "EUR", hide: false, tx: [], manual: {}, sort: "v", down: true, changed: 0, saved: 0};
+const read = t => { try { const s = JSON.parse(t); return s && Array.isArray(s.tx) ? {...BLANK, ...s} : null; } catch (e) { return null; } };
+let S = structuredClone(BLANK), stored = true; try { S = read(localStorage.getItem(KEY)) || S; } catch (e) { stored = false; }
+const shell = m => { try { if (top !== parent || top !== window) top.postMessage(m, SHELL); } catch (e) {} };
+function persist(touch = true) { if (touch) S.changed = Date.now(); const t = JSON.stringify(S); try { localStorage.setItem(KEY, t); stored = true; } catch (e) { stored = false; } shell({halvora: "portfolio-set", data: t}); if (touch && S.tx.some(x => asset(x.a).src === "spot" && !LIVE[x.a])) poll(); }
+addEventListener("message", e => {
+  if (e.origin !== SHELL || e.data?.halvora !== "portfolio-data") return;
+  const o = read(e.data.data); if (o && o.changed > S.changed) { S = o; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (x) {} HIST = {}; draw(); history(); } else if (S.changed > (o?.changed || 0)) persist(false);
+});
+addEventListener("storage", e => { if (e.key === KEY && !dialog) { const o = read(e.newValue); if (o) { S = o; draw(); history(); } } });
+
+// ---- Zahlen
+const num = (x, n = 2, m = n) => x == null || !isFinite(x) ? "–" : x.toLocaleString("de-DE", {minimumFractionDigits: n, maximumFractionDigits: m}).replace("-", "−");
+const sign = () => S.cur === "EUR" ? " €" : " $", dots = "•••••";
+const money = x => S.hide ? dots : num(x, Math.abs(x) >= 1e5 ? 0 : 2) + sign(), plus = x => S.hide ? dots : (x > 0 ? "+" : "") + money(x), pct = x => x == null || !isFinite(x) ? "–" : (x > 0 ? "+" : "") + num(x, Math.abs(x) >= 1000 ? 0 : 1) + " %";
+const digits = x => { x = Math.abs(x); return x >= 1000 ? 2 : x >= 1 || !x ? 2 : Math.min(10, 3 - Math.floor(Math.log10(x))); }, rate = x => x == null ? "–" : num(x, digits(x)) + sign();
+const amount = x => S.hide ? dots : num(x, 0, Math.abs(x) >= 1000 ? 2 : Math.abs(x) >= 1 ? 4 : 8), tone = x => x > 0 ? "up" : x < 0 ? "down" : "";
+function parseNum(t) {  // 1.234,56 und 1234.56: Ein einzelner Punkt ohne Komma zählt als Dezimalpunkt, so kommt es aus Börsen-Exporten
+  t = String(t).replace(/[\s€$]/g, "").replace("−", "-"); if (!t) return NaN;
+  if (t.includes(",")) t = t.lastIndexOf(",") > t.lastIndexOf(".") ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, ""); else if ((t.match(/\./g) || []).length > 1) t = t.replace(/\./g, "");
+  return /^-?\d*\.?\d+(e-?\d+)?$|^-?\d+\.$/i.test(t) ? Number(t) : NaN;
+}
+const plain = x => x == null || !isFinite(x) ? "" : Number(x.toPrecision(10)).toLocaleString("de-DE", {useGrouping: false, maximumFractionDigits: 10});
+const day = t => new Date(t).toLocaleDateString("de-DE", {day: "2-digit", month: "2-digit", year: "numeric"});
+const BIRTH = Date.UTC(2009, 0, 3);  // vor dem ersten Bitcoin-Block gibt es hier nichts zu buchen, meist ist das Jahr vertippt
+let eur = FX.length ? FX[FX.length - 1][1] : 1.1;
+function fxAt(t) { const d = t / DAY; if (!FX.length || d > FX[FX.length - 1][0] + 10) return eur; let a = 0, b = FX.length - 1; while (a < b) { const m = a + b + 1 >> 1; if (FX[m][0] <= d) a = m; else b = m - 1; } return FX[a][1]; }
+const conv = (x, from, to, t) => from === to ? x : to === "EUR" ? x / fxAt(t) : x * fxAt(t);
+
+// ---- Kurse in US-Dollar: zuerst aus der Kursleiste, sonst direkt von Binance
+const LIVE = {};
+// Börsenkurse in Euro, geholt vom Halvora-Server, etwa 15 Minuten verzögert
+const seenText = {}; function board() {
+  const get = c => { try { const t = parent.document.querySelector(c)?.textContent; if (!t) return {}; if (seenText[c]?.t !== t) seenText[c] = {t, o: JSON.parse(t)}; return seenText[c].o; } catch (e) { return {}; } };
+  return {q: get(".hv-boerse").q, day: get(".hv-kerzen").day, fine: get(".hv-kerzen").fine};
+}
+const quote = k => { const a = asset(k), l = LIVE[k]; if (a.src === "boerse") { const q = board().q; if (q) return {now: q.p * eur, before: Date.now() / 1000 - q.t > 86400 ? q.p * eur : q.b ? q.b * eur : null, ok: Date.now() / 1000 - q.t < 5 * 86400}; } if (a.src === "cash") return k === "EUR" ? {now: eur, before: eur, ok: 1} : {now: 1, before: 1, ok: 1}; if (l) return {...l, ok: Date.now() - l.at < 12e4}; const m = S.manual[k]; return m ? {now: conv(m.p, m.c, "USD", Date.now()), before: null, ok: 1, own: 1} : null; };
+let bus; try { bus = new BroadcastChannel("halvora-kurse"); bus.onmessage = e => { if (e.data?.p) { const t = Date.now(); for (const [k, [n, b]] of Object.entries(e.data.p)) if (n > 0 && ASSET[k]) LIVE[k] = {now: n, before: b, at: t}; soon(); } }; bus.postMessage({ask: 1}); } catch (e) {}
+const HOSTS = ["https://data-api.binance.vision", "https://api.binance.com"];
+async function binance(path) { let err; for (const h of HOSTS) try { const r = await fetch(h + "/api/v3/" + path); if (r.status === 400) return null; if (!r.ok) throw Error(r.status); return await r.json(); } catch (e) { err = e; } throw err; }
+async function poll() {
+  const need = [...new Set(S.tx.map(x => x.a))].filter(k => asset(k).src === "spot" && !(LIVE[k] && !LIVE[k].rest && Date.now() - LIVE[k].at < 6e4));
+  await Promise.all(["EURUSDT", ...need.map(k => asset(k).sym)].map(async (s, i) => { try { const j = await binance("ticker/24hr?type=MINI&symbol=" + encodeURIComponent(s)); if (!j) return; if (!i) { eur = +j.lastPrice || eur; return; } LIVE[need[i - 1]] = {now: +j.lastPrice, before: +j.openPrice, at: Date.now(), rest: 1}; } catch (e) {} }));
+  soon();
+}
+async function closes(k, from, to = Date.now()) { from = Math.max(from, BIRTH);  // Tagesschlüsse in USD: [[Tag, Kurs], …]
+  const a = asset(k), out = []; if (a.src === "cash") return out;
+  if (a.src === "boerse") return (board().day || []).map(r => [r[0] / 86400, r[4] * fxAt(r[0] * 1000 + DAY / 2)]).filter(r => r[0] * DAY >= from - DAY && r[0] * DAY <= to);
+  if (a.src === "hyper") { const r = await fetch("https://api.hyperliquid.xyz/info", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({type: "candleSnapshot", req: {coin: a.sym, interval: "1d", startTime: from, endTime: to}})}); if (!r.ok) throw Error(r.status); return (await r.json()).map(x => [Math.floor(x.t / DAY), +x.c]); }
+  if (a.src === "gecko") { const r = await fetch(`https://api.coingecko.com/api/v3/coins/${a.sym}/market_chart?vs_currency=usd&days=365`); if (!r.ok) throw Error(r.status); return (await r.json()).prices.map(([t, p]) => [Math.floor((t - 1000) / DAY), p]); }  // reicht höchstens ein Jahr zurück
+  if (a.src === "bitget" && k !== "ASST") { for (let e = to, n = 0; n < 8 && e > from; n++) { const r = await fetch(`https://api.bitget.com/api/v2/spot/market/candles?symbol=${a.sym}&granularity=1Dutc&limit=200&endTime=${e}`); if (!r.ok) throw Error(r.status); const j = (await r.json()).data || []; if (!j.length) break; out.unshift(...j.map(x => [Math.floor(x[0] / DAY), +x[4]])); e = +j[0][0] - 1; } return [...new Map(out)]; }
+  if (a.src === "bitget") { for (let e = to, n = 0; n < 8; n++) { const r = await fetch(`https://api.bitget.com/api/v2/spot/market/candles?symbol=${a.sym}&granularity=4h&limit=1000&endTime=${e}`); if (!r.ok) throw Error(r.status); const j = (await r.json()).data || []; if (!j.length) break; out.unshift(...j.map(x => [Math.floor((+x[0] - 144e5) / DAY), +x[4]])); e = +j[0][0] - 1; if (e < from || j.length < 1000) break; } return [...new Map(out)]; }
+  for (let s = from, n = 0; n < 6 && s < to; n++) {
+    const q = `klines?symbol=${encodeURIComponent(a.sym)}&interval=1d&limit=1000&startTime=${Math.floor(s / DAY) * DAY}&endTime=${to}`;
+    let j; if (a.src === "future") { const r = await fetch("https://fapi.binance.com/fapi/v1/" + q); if (!r.ok) throw Error(r.status); j = await r.json(); } else j = await binance(q);
+    if (!j?.length) break; out.push(...j.map(x => [Math.floor(x[0] / DAY), +x[4]])); if (j.length < 1000) break; s = j[j.length - 1][0] + DAY;
+  }
+  return out;
+}
+
+// ---- Rechnen: zuerst gekauft, zuerst verkauft
+const order = tx => [...tx].sort((a, b) => a.d - b.d || (a.t === "sell") - (b.t === "sell") || a.id - b.id);
+function book(tx) {
+  const P = {}, bad = [];
+  for (const x of order(tx)) {
+    const p = P[x.a] ??= {q: 0, lots: [], real: 0, spent: 0, tx: []}; p.tx.push(x);
+    const each = conv(x.p, x.c, S.cur, x.d), fee = conv(x.f || 0, x.c, S.cur, x.d);
+    if (x.t !== "sell") { const cost = each * x.q + fee; p.lots.push({d: x.d, q: x.q, each: cost / x.q}); p.q += x.q; p.spent += cost; continue; }
+    let n = x.q; if (n > p.q * (1 + 1e-9) + 1e-12) bad.push([x, p.q]);
+    x.gain = -fee; while (n > 1e-12 && p.lots.length) { const l = p.lots[0], m = Math.min(n, l.q); x.gain += m * (each - l.each); l.q -= m; n -= m; p.q -= m; if (l.q <= 1e-12) p.lots.shift(); }
+    p.real += x.gain; if (p.q < 1e-12) p.q = 0;
+  }
+  return {P, bad};
+}
+function state() {
+  const {P} = book(S.tx), k = S.cur === "EUR" ? 1 / eur : 1, year = Date.now() - 365.25 * DAY; let value = 0, cost = 0, real = 0, spent = 0, today = 0, before = 0; const missing = [];
+  const rows = Object.entries(P).map(([a, p]) => {
+    const l = quote(a), c = p.lots.reduce((s, x) => s + x.q * x.each, 0), now = l ? l.now * k : null, v = now == null ? null : p.q * now;
+    real += p.real; spent += p.spent; if (p.q) { if (v == null) missing.push(a); else { value += v; cost += c; if (l.before) { today += p.q * (l.now - l.before) * k; before += p.q * l.before * k; } else before += v; } }
+    return {a, ...p, now, v, cost: c, avg: p.q ? c / p.q : null, chg: l?.before ? (l.now / l.before - 1) * 100 : null, ok: l?.ok, own: l?.own, long: p.lots.filter(x => x.d <= year).reduce((s, x) => s + x.q, 0), next: p.lots.find(x => x.d > year)?.d};
+  });
+  rows.sort((x, y) => (y.v ?? -1) - (x.v ?? -1)); rows.forEach(r => r.share = value && r.v != null ? r.v / value * 100 : null);
+  return {rows, open: rows.filter(r => r.q), value, cost, real, spent, today, before, missing};
+}
+
+// ---- Verlauf
+let noted = 0, HIST = {}, turn = 0, wait = false;
+async function history() {
+  fine();
+  const me = ++turn, ks = [...new Set(S.tx.map(x => x.a))].filter(k => asset(k).src !== "cash" && !HIST[k]); if (!ks.length) return draw();
+  wait = true; draw();
+  await Promise.all(ks.map(async k => { const from = Math.min(...S.tx.filter(x => x.a === k).map(x => x.d)); try { HIST[k] = {from, m: new Map(await closes(k, from - 3 * DAY))}; } catch (e) {} }));
+  if (me === turn) { wait = false; draw(); }
+}
+// Für 1 Tag und 1 Woche: feinere Kurse, erst geladen, wenn man sie anschaut
+const FINE = {d1: {days: 1, step: 9e5, iv: "15m", gran: "15min"}, w1: {days: 7, step: 36e5, iv: "1h", gran: "1h"}};
+async function intraday(k, F) {  // [[Ende der Kerze, Kurs in USD], …]
+  const a = asset(k), from = Date.now() - F.days * DAY - 2 * F.step, get = async (url, o) => { const r = await fetch(url, o); if (!r.ok) throw Error(r.status); return r.json(); }, q = `klines?symbol=${encodeURIComponent(a.sym)}&interval=${F.iv}&limit=200`;
+  if (a.src === "boerse") { const b = board(); return [...(b.day || []).filter(r => r[0] * 1000 < from).slice(-1).map(r => [r[0] * 1000 + DAY, r[4] * eur]), ...(b.fine || []).map(r => [r[0] * 1000 + 9e5, r[4] * eur])]; }
+  const rows = a.src === "hyper" ? (await get("https://api.hyperliquid.xyz/info", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({type: "candleSnapshot", req: {coin: a.sym, interval: F.iv, startTime: from, endTime: Date.now()}})})).map(x => [x.t, x.c])
+    : a.src === "gecko" ? (await get(`https://api.coingecko.com/api/v3/coins/${a.sym}/market_chart?vs_currency=usd&days=${F.days}`)).prices.map(([t, p]) => [t - F.step, p])
+    : a.src === "bitget" ? (await get(`https://api.bitget.com/api/v2/spot/market/candles?symbol=${a.sym}&granularity=${F.gran}&limit=200`)).data.map(x => [x[0], x[4]])
+    : ((a.src === "future" ? await get("https://fapi.binance.com/fapi/v1/" + q) : await binance(q)) || []).map(x => [x[0], x[4]]);
+  return rows.map(x => [+x[0] + F.step, +x[1]]).filter(x => x[1] > 0);
+}
+async function fine() {
+  const F = FINE[span]; if (!F || F.busy) return; const ks = [...new Set(S.tx.map(x => x.a))].filter(k => asset(k).src !== "cash");
+  if (F.at && Date.now() - F.at < F.step / 3 && ks.every(k => k in F.m)) return;
+  F.busy = true; const m = {}; await Promise.all(ks.map(async k => { try { m[k] = await intraday(k, F); } catch (e) { m[k] = F.m?.[k] || []; } })); F.m = m; F.at = Date.now(); F.busy = false; if (!dialog) draw();
+}
+function fineLine(F) {  // Wert je Viertelstunde oder Stunde: Bestand zu diesem Zeitpunkt mal Kurs
+  const tx = order(S.tx), now = Date.now(), k = S.cur === "EUR" ? 1 / eur : 1, from = Math.max(now - F.days * DAY, Math.min(tx[0].d, now - F.step)), have = {}, at = {}, out = [], miss = new Set(); let i = 0;
+  const times = [from]; for (let t = (Math.floor(from / F.step) + 1) * F.step; t < now - F.step / 4; t += F.step) times.push(t); times.push(now);
+  for (const t of times) {
+    for (; i < tx.length && tx[i].d <= t; i++) have[tx[i].a] = (have[tx[i].a] || 0) + (tx[i].t === "sell" ? -tx[i].q : tx[i].q);
+    let v = 0;
+    for (const [a, q] of Object.entries(have)) {
+      if (q < 1e-12) continue; const c = F.m[a] || [], live = quote(a); let p = null;
+      if (asset(a).src === "cash") p = a === "EUR" ? eur : 1; else if (t === now && live) p = live.now; else { let j = at[a] ?? 0; while (j + 1 < c.length && c[j + 1][0] <= t) j++; at[a] = j; p = c[j]?.[1]; }
+      if (!p) { miss.add(a); p = live?.now || 0; } v += q * p * k;
+    }
+    out.push([t, v, null]);
+  }
+  F.miss = [...miss]; return out;
+}
+let MEMO = null;
+function line() {  // Wert und Einsatz je Tag. Vergangene Tage ändern sich nicht, deshalb wird danach nur noch der heutige neu gerechnet.
+  const tx = order(S.tx); if (!tx.length) return [];
+  const last = Math.floor(Date.now() / DAY), loaded = Object.keys(HIST).length, M = MEMO;
+  if (M && M.tx === S.tx && M.n === tx.length && M.cur === S.cur && M.hist === HIST && M.loaded === loaded && M.last === last) { M.out[M.out.length - 1] = M.point(last); return M.out.slice(); }
+  const first = Math.max(Math.floor(tx[0].d / DAY), Math.floor(BIRTH / DAY)), have = {}, seen = {}, out = []; let i = 0;
+  const point = d => {
+    let v = 0, c = 0; const f = fxAt(d * DAY + DAY / 2);
+    for (const [a, h] of Object.entries(have)) { const m = HIST[a]?.m.get(d); if (m) seen[a] = m; const live = d === last ? quote(a) : null, p = asset(a).src === "cash" ? (a === "EUR" ? f : 1) : live ? live.now : seen[a]; if (h.q > 1e-12) { v += h.q * (p || 0) / (S.cur === "EUR" ? (d === last ? eur : f) : 1); c += h.lots.reduce((s, l) => s + l[0] * l[1], 0); } }
+    return [d, v, c];
+  };
+  for (let d = first; d <= last; d++) {
+    for (; i < tx.length && Math.floor(tx[i].d / DAY) <= d; i++) {
+      const x = tx[i], h = have[x.a] ??= {q: 0, lots: []}, each = conv(x.p, x.c, S.cur, x.d);
+      if (each > 0 && !HIST[x.a]?.m.has(d)) seen[x.a] = conv(x.p, x.c, "USD", x.d);
+      if (x.t !== "sell") { h.lots.push([x.q, each + conv(x.f || 0, x.c, S.cur, x.d) / x.q]); h.q += x.q; } else { let n = Math.min(x.q, h.q); h.q -= n; while (n > 1e-12 && h.lots.length) { const m = Math.min(n, h.lots[0][0]); h.lots[0][0] -= m; n -= m; if (h.lots[0][0] <= 1e-12) h.lots.shift(); } }
+    }
+    out.push(point(d));
+  }
+  MEMO = {tx: S.tx, n: tx.length, cur: S.cur, hist: HIST, loaded, last, out, point}; return out.slice();
+}
+let span = "all";
+function plot(box) {
+  const F = FINE[span]; if (F && !F.m) { box.append(el("div", {className: "mute", style: "padding-top:70px;text-align:center"}, "Kurse werden geladen …")); return; }
+  let L = F ? fineLine(F) : line(); const n = {m1: 30, m3: 91, y1: 365}[span]; if (n) L = L.slice(-n - 1); if (L.length === 1) L = [[L[0][0] - 1, L[0][2], L[0][2]], ...L];
+  if (F?.miss.length) box.nextElementSibling?.append(el("span", {}, `${F.miss.join(", ")}: nur aktueller Kurs verfügbar`));
+  const both = L.flatMap(x => F ? [x[1]] : [x[1], x[2]]), when = (x, o, d) => new Date(F ? x : x * DAY).toLocaleString("de-DE", F ? o : {...d, timeZone: "UTC"}), clock = {hour: "2-digit", minute: "2-digit"};
+  const W = Math.max(box.clientWidth, 260), H = box.clientHeight || 250, l = S.hide ? 4 : 52, b = 22, lo0 = both.reduce((a, x) => Math.min(a, x), Infinity), hi0 = both.reduce((a, x) => Math.max(a, x), -Infinity), pad = (hi0 - lo0 > hi0 * 1e-6 ? hi0 - lo0 : hi0 || 1) * .08, lo = Math.max(0, lo0 - pad), hi = hi0 + pad;
+  const X = i => l + (W - l - 6) * i / (L.length - 1), Y = v => 8 + (H - b - 8) * (1 - (v - lo) / (hi - lo)), thin = Math.max(1, Math.floor(L.length / 500)), pts = L.map((x, i) => i).filter(i => i % thin === 0 || i === L.length - 1), path = j => pts.map((i, n) => (n ? "L" : "M") + X(i).toFixed(1) + " " + Y(L[i][j]).toFixed(1)).join("");
+  const raw = (hi - lo) / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(x => x * mag).find(x => x >= raw); let g = "";
+  for (let n = 0, v = Math.ceil(lo / step) * step; n < 12 && v < hi; n++, v = (Math.ceil(lo / step) + n) * step) g += `<line x1="${l}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2835"/>` + (S.hide ? "" : `<text x="${l - 7}" y="${Y(v) + 4}" text-anchor="end">${num(v, 0, step < 1 ? 2 : 0)}</text>`);
+  const ticks = Math.min(W < 500 ? 3 : 5, L.length); for (let i = 0; i < ticks; i++) { const k = Math.round((L.length - 1) * i / (ticks - 1 || 1)); g += `<text x="${X(k)}" y="${H - 4}" text-anchor="${i ? i === ticks - 1 ? "end" : "middle" : "start"}">${when(L[k][0], span === "d1" ? clock : {weekday: "short", day: "2-digit", month: "2-digit"}, L.length > 400 ? {month: "2-digit", year: "numeric"} : {day: "2-digit", month: "2-digit"})}</text>`; }
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" fill="#8b96a8" font-size="12" role="img" aria-label="Wert des Portfolios im Zeitverlauf"><defs><linearGradient id="gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6ea8fe" stop-opacity=".28"/><stop offset="1" stop-color="#6ea8fe" stop-opacity="0"/></linearGradient></defs>${g}<path d="${path(1)}L${X(L.length - 1)} ${H - b}L${X(0)} ${H - b}Z" fill="url(#gr)"/>${F ? "" : `<path d="${path(2)}" fill="none" stroke="#8b96a8" stroke-width="1.600" stroke-dasharray="3 4"/>`}<path d="${path(1)}" fill="none" stroke="#6ea8fe" stroke-width="2.200" stroke-linejoin="round"/><g id="cur" visibility="hidden"><line y1="8" y2="${H - b}" stroke="#5f6b7d"/><circle r="4.500" fill="#6ea8fe" stroke="#0e131a" stroke-width="2"/></g></svg>`;
+  const tip = el("div", {id: "tip", hidden: true}); box.append(tip); const cur = box.querySelector("#cur");
+  box.onpointermove = e => { const r = box.getBoundingClientRect(), i = Math.max(0, Math.min(L.length - 1, Math.round((e.clientX - r.left - l) / (W - l - 6) * (L.length - 1)))), [d, v, c] = L[i]; cur.setAttribute("visibility", "visible"); cur.setAttribute("transform", `translate(${X(i)} 0)`); cur.querySelector("circle").setAttribute("cy", Y(v)); tip.hidden = false;
+    tip.replaceChildren(el("div", {className: "mute"}, when(d, {weekday: "short", day: "2-digit", month: "2-digit", ...clock}, {day: "2-digit", month: "2-digit", year: "numeric"})), el("b", {}, money(v)), F ? "" : el("div", {className: tone(v - c)}, c > 0 ? pct((v / c - 1) * 100) + " zum Einsatz" : "")); tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, X(i) - tip.offsetWidth / 2)) + "px"; };
+  box.onpointerleave = () => { tip.hidden = true; cur.setAttribute("visibility", "hidden"); };
+}
+function donut(list, total) {
+  const R = 62, C = 2 * Math.PI * R; let at = 0, s = "";
+  for (const x of list) { const w = x.v / total * C; s += `<circle cx="79" cy="79" r="${R}" fill="none" stroke="${x.color}" stroke-width="22" stroke-dasharray="${Math.max(w - (list.length > 1 ? 2.5 : 0), .8)} ${C}" stroke-dashoffset="${-at}" transform="rotate(-90 79 79)"><title>${x.label.replace(/[<&>]/g, "")}</title></circle>`; at += w; }
+  const t = document.createElement("template"); t.innerHTML = `<svg viewBox="0 0 158 158" role="img" aria-label="Verteilung des Portfolios">${s}<text x="79" y="76" text-anchor="middle" fill="#e7ebf2" font-size="21" font-weight="600">${num(list[0].v / total * 100, 0)} %</text><text x="79" y="94" text-anchor="middle" fill="#8b96a8" font-size="12.500">${list[0].label.replace(/[<&>]/g, "").slice(0, 14)}</text></svg>`; return t.content.firstChild;
+}
+
+// ---- Oberfläche
+let view = "hold", split = "coin", openRow = null, showSold = false, dialog = null, timer = 0;
+// Neu zeichnen höchstens alle drei Sekunden, nie im Hintergrund und nie, während eine Auswahlliste offen ist
+let hold = 0, late = false;
+const soon = () => { if (!timer && S.tx.length) timer = setTimeout(() => { timer = 0; if (document.hidden) { late = true; return; } if (Date.now() < hold) return soon(); if (!dialog && !$("plot")?.matches(":hover")) draw(); }, 3000); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden && late) { late = false; if (!dialog) draw(); } });
+const PIC = {}, pic = k => PIC[k] ??= logo(k);  // Bilder in der Tabelle wiederverwenden
+const logo = k => LOGO[k] ? el("div", {className: "lo"}, el("img", {src: LOGO[k], alt: "", onerror: e => { const d = e.target.parentNode; if (!d) return; d.style.background = asset(k).color; d.textContent = k[0]; }})) : el("div", {className: "lo", style: "background:" + asset(k).color}, k[0]);
+const seg = (items, on, act) => el("div", {className: "seg"}, Object.entries(items).map(([k, n]) => el("button", {onclick: () => act(k), aria: {pressed: k === on}}, n)));
+function draw() {
+  const Z = state(), root = $("root"), focus = [...root.querySelectorAll("button")].indexOf(document.activeElement);
+  if (!S.tx.length) {
+    root.replaceChildren(el("div", {className: "card empty"}, el("div", {className: "big", style: "font-size:28px"}, "Dein Portfolio ist noch leer"), el("p", {}, "Trage deine Käufe und Verkäufe ein. Halvora rechnet mit den aktuellen Kursen aus, was sie wert sind, wie viel Gewinn du gemacht hast und wie dein Geld verteilt ist."),
+      el("div", {className: "row", style: "justify-content:center"}, el("button", {className: "b x", onclick: () => form()}, "Ersten Kauf eintragen"), el("button", {className: "b", onclick: () => backup()}, "Sicherung einlesen"))), foot()); return dress();
+  }
+  if (Date.now() - noted > 15000) try { noted = Date.now(); localStorage.setItem(KEY + "-kurse", JSON.stringify({t: Date.now(), eur, p: Object.fromEntries(Object.entries(LIVE).filter(([k]) => S.tx.some(y => y.a === k)).map(([k, l]) => [k, [l.now, l.before]]))})); } catch (e) {}  // für die Zeile auf der Startseite
+  const total = Z.value - Z.cost + Z.real, day24 = Z.before ? Z.today / Z.before * 100 : null, age = S.changed > S.saved && S.tx.length >= 3;
+  const stat = (n, v, p, note) => el("div", {}, el("span", {}, n), el("b", {className: tone(v)}, plus(v), p == null ? "" : ` (${pct(p)})`), note ? el("small", {}, note) : null);
+  const stats = el("div", {className: "st"}, stat("Heute", Z.today, day24), stat("Gewinn", total, Z.spent ? total / Z.spent * 100 : null, Math.abs(Z.real) >= .005 ? `davon ${plus(Z.real)} aus Verkäufen` : ""));
+  const phone = innerWidth < 740, plusBtn = el("button", {className: "b x", onclick: () => form()}, "+ Buchung"), head = el("div", {}, el("div", {className: "top"}, el("div", {className: "hv"}, el("div", {className: "big"}, money(Z.value)), phone ? null : stats), el("div", {className: "sp"}),
+    seg({EUR: "€", USD: "$"}, S.cur, k => { S.cur = k; persist(false); draw(); }), el("button", {className: "ic", title: S.hide ? "Beträge zeigen" : "Beträge verbergen", aria: {label: S.hide ? "Beträge zeigen" : "Beträge verbergen"}, onclick: () => { S.hide = !S.hide; persist(false); draw(); }}, icon(S.hide ? "off" : "eye")),
+    el("button", {className: "ic", title: "Sichern und übertragen", aria: {label: "Sichern und übertragen"}, onclick: () => backup()}, icon("save")), innerWidth < 560 ? [stats, plusBtn] : phone ? [plusBtn, stats] : plusBtn));
+  let tall = 800; try { tall = parent.innerHeight; } catch (e) {} root.style.setProperty("--plot", Math.round(Math.min(320, Math.max(170, tall * .26))) + "px");
+  if (Z.missing.length) head.append(el("div", {className: "bar", style: "margin:0 0 16px"}, `Kein Kurs für ${Z.missing.join(", ")}. Diese Werte zählen gerade nicht mit.`));
+  // Verlauf und Verteilung
+  const box = el("div", {id: "plot"}), chart = el("div", {className: "card"}, el("div", {className: "row spans"}, el("h3", {}, "Verlauf"), el("div", {className: "sp"}), seg({d1: "1 T", w1: "1 W", m1: "1 M", m3: "3 M", y1: "1 J", all: "Alles"}, span, k => { span = k; draw(); fine(); })), box,
+    el("div", {className: "leg"}, el("span", {}, el("i", {style: "border-color:var(--blue)"}), "Wert"), FINE[span] ? null : el("span", {}, el("i", {style: "border-color:var(--mute);border-top-style:dashed"}), "Einsatz"), wait ? el("span", {}, "Kurse werden geladen …") : null));
+  const G = {Krypto: HUES[0], Aktien: HUES[1], Rohstoffe: HUES[2], Bargeld: HUES[3]};
+  let parts = split === "coin" ? Z.open.filter(r => r.v > 0).map((r, i) => ({label: r.a, v: r.v, i})) : Object.entries(Z.open.reduce((s, r) => { const g = asset(r.a).group; if (r.v > 0) s[g] = (s[g] || 0) + r.v; return s; }, {})).map(([label, v]) => ({label, v, color: G[label] || REST})).sort((a, b) => b.v - a.v);
+  if (split === "coin") for (const x of parts.slice(0, parts.length > 6 ? 5 : 6)) x.color = hue(x.label);
+  const main = parts.filter(x => x.color), rest = parts.filter(x => !main.includes(x)); if (rest.length) main.push({label: rest.length === 1 ? rest[0].label : "Rest", v: rest.reduce((s, x) => s + x.v, 0), color: REST});
+  const dist = el("div", {className: "card"}, el("div", {className: "row"}, el("h3", {}, "Verteilung"), el("div", {className: "sp"}), seg({coin: "Werte", art: "Art"}, split, k => { split = k; draw(); })), main.length ? el("div", {className: "don"}, donut(main, Z.value), el("ul", {}, main.map(x => el("li", {}, el("i", {style: "background:" + x.color}), el("span", {}, x.label), el("b", {}, num(x.v / Z.value * 100, 1) + " %"))))) : el("p", {className: "mute"}, "Zurzeit hältst du nichts."));
+  // Bestand oder Buchungen
+  const tabs = el("div", {className: "row", style: "margin-bottom:8px"}, seg({hold: "Bestand", tx: `Buchungen (${S.tx.length})`}, view, k => { view = k; draw(); }), el("div", {className: "sp"}), view === "hold" && Z.open.length > 1 ? el("span", {className: "by"}, el("select", {aria: {label: "Sortieren nach"}, onpointerdown: () => hold = Date.now() + 12000, onchange: e => { hold = 0; sortBy(e.target.value, false); }}, Object.entries(SORT).map(([k, [n]]) => el("option", {value: k, selected: k === S.sort}, n))),
+    el("button", {className: "ic", title: "Reihenfolge umdrehen", aria: {label: "Reihenfolge umdrehen"}, onclick: () => sortBy(S.sort)}, S.down ? "↓" : "↑")) : null), body = el("div", {});
+  if (view === "hold") {
+    body.append(el("div", {className: "h"}, [["a", "Wert"], ["chg", "Kurs"], ["v", "Bestand"], ["g", "Gewinn"], ["v", "Anteil"], [null, ""]].map(([k, n], i) => {
+      const on = k && i !== 4 && (S.sort === k || k === "g" && S.sort === "gp");
+      return el("div", {}, k ? el("button", {className: on ? "on" : "", title: k === "chg" ? "Nach Veränderung in 24 Stunden sortieren" : "Sortieren", onclick: () => sortBy(k === "g" && S.sort === "gp" ? "gp" : k)}, n + (on ? S.down ? " ↓" : " ↑" : "")) : ""); })));
+    const sold = Z.rows.filter(r => !r.q);
+    for (const r of [...sorted(Z.open), ...(showSold ? sold : [])]) {
+      const g = r.v == null ? null : r.v - r.cost, gp = r.cost ? g / r.cost * 100 : null, on = openRow === r.a, gain = r.q ? g : r.real;
+      body.append(el("button", {className: "a", aria: {expanded: on}, onclick: () => { openRow = on ? null : r.a; draw(); }},
+        el("div", {className: "n"}, pic(r.a), el("div", {}, el("b", {}, r.a), el("small", {}, r.q ? [el("span", {className: "only"}, amount(r.q)), el("span", {className: "w"}, asset(r.a).name)] : "Verkauft"))),
+        el("div", {}, el("b", {style: r.ok ? "" : "opacity:.5"}, rate(r.now)), el("small", {className: tone(r.chg)}, r.own ? "eigener Kurs" : r.chg == null ? "" : pct(r.chg))),
+        el("div", {className: "w"}, r.q ? [el("b", {}, r.v == null ? "–" : money(r.v)), el("small", {}, amount(r.q))] : "–"),
+        el("div", {className: "w"}, el("b", {className: tone(gain)}, gain == null ? "–" : plus(gain)), el("small", {className: r.q ? tone(g) : ""}, r.q ? gp == null ? "" : pct(gp) : "aus Verkäufen")),
+        el("div", {className: "w"}, r.share && r.q ? [num(r.share, 1) + " %", el("div", {className: "bar2"}, el("i", {style: `width:${r.share}%;background:${hue(r.a)}`}))] : ""),
+        el("div", {className: "only"}, el("b", {}, r.q ? r.v == null ? "–" : money(r.v) : plus(r.real)), el("small", {className: tone(gain)}, r.q ? gp == null ? "" : pct(gp) : "Gewinn"))));
+      if (on) body.append(detail(r));
+    }
+    if (sold.length) body.append(el("button", {className: "more", onclick: () => { showSold = !showSold; draw(); }}, showSold ? "Verkaufte ausblenden" : `Verkaufte anzeigen (${sold.length})`));
+  } else order(S.tx).reverse().forEach(x => body.append(entry(x, true)));
+  root.replaceChildren(head, el("div", {className: "two"}, chart, dist), tabs, body, ...(age ? [el("div", {className: "bar"}, el("span", {}, S.saved ? "Seit deiner letzten Sicherung hat sich etwas geändert." : "Noch nicht gesichert."), el("button", {className: "b s", onclick: () => backup()}, "Jetzt sichern"))] : []), foot());
+  plot(box); dress(); if (focus >= 0) root.querySelectorAll("button")[focus]?.focus({preventScroll: true, focusVisible: false});
+}
+function entry(x, name) {
+  const v = x.q * x.p, unit = x.c === "EUR" ? " €" : " $", m = n => S.hide ? dots : num(n) + unit;
+  return el("div", {className: "t"}, el("div", {className: "d"}, day(x.d)), el("div", {className: "q"}, el("span", {className: "tag"}, TYPE[x.t] + (name ? " " + x.a : "")), el("small", {}, `${amount(x.q)} zu ${num(x.p, digits(x.p))}${unit}${x.f ? `, Gebühr ${m(x.f)}` : ""}${x.n ? ` · ${x.n}` : ""}`)),
+    el("div", {className: "v"}, (x.t === "sell" ? "+" : x.t === "buy" ? "−" : "") + m(v), x.t === "sell" && x.gain != null ? el("small", {className: tone(x.gain)}, "Gewinn " + plus(x.gain)) : null),
+    el("div", {className: "e"}, el("button", {title: "Bearbeiten", aria: {label: "Buchung bearbeiten"}, onclick: () => form(x)}, icon("pen")), el("button", {title: "Löschen", aria: {label: "Buchung löschen"}, onclick: () => remove(x)}, icon("bin"))));
+}
+// Bestand sortieren. Ein zweiter Klick auf dieselbe Überschrift dreht die Reihenfolge um.
+const SORT = {v: ["Marktwert", r => r.v], g: ["Gewinn in Betrag", r => r.v == null ? null : r.v - r.cost], gp: ["Gewinn in %", r => r.v == null || !r.cost ? null : r.v / r.cost - 1], chg: ["24 Stunden", r => r.chg], a: ["Name", r => r.a]};
+function sorted(rows) {
+  const k = SORT[S.sort] ? S.sort : "v", f = SORT[k][1], d = S.down ? -1 : 1;
+  return [...rows].sort((x, y) => { const a = f(x), b = f(y); return a == null || b == null ? (a == null) - (b == null) : (k === "a" ? a.localeCompare(b) : a - b) * d; });  // ohne Wert immer ans Ende
+}
+const sortBy = (k, turn = true) => { if (turn && S.sort === k) S.down = !S.down; else { S.sort = k; S.down = k !== "a"; } persist(false); draw(); };
+function detail(r) {
+  const f = el("div", {className: "f"}), add = (n, v) => f.append(el("div", {}, el("span", {className: "mute"}, n + " "), el("b", {}, v)));
+  if (r.q) { add("Ø Kaufpreis", rate(r.avg)); add("Eingesetzt", money(r.cost)); }
+  if (r.real || !r.q) add("Aus Verkäufen", plus(r.real));
+  if (r.q && asset(r.a).group !== "Bargeld") { add("Länger als ein Jahr gehalten", `${amount(r.long)} (${num(r.long / r.q * 100, 0)} %)`); if (r.next) add("Nächster Teil ein Jahr alt am", day(new Date(r.next).setFullYear(new Date(r.next).getFullYear() + 1))); }
+  const b = el("div", {className: "row", style: "margin-bottom:12px"}, el("button", {className: "b s", onclick: () => form(null, {a: r.a, t: "buy"})}, "Kaufen"), r.q ? el("button", {className: "b s", onclick: () => form(null, {a: r.a, t: "sell"})}, "Verkaufen") : null, LOGO[r.a] ? el("button", {className: "b s", onclick: () => openChart(CHART[r.a] || r.a)}, "Chart öffnen") : null,
+    (r.own || r.now == null) && asset(r.a).src !== "cash" ? el("button", {className: "b s", onclick: () => manual(r.a)}, "Kurs selbst eintragen") : null);
+  return el("div", {className: "det"}, f, b, [...r.tx].reverse().map(x => entry(x)));
+}
+let FOOT = null; const foot = () => FOOT?.kept === stored ? FOOT : FOOT = el("div", {className: "note", kept: stored}, stored ? "Deine Buchungen bleiben auf diesem Gerät, niemand sonst sieht sie. " : "Dieser Browser erlaubt kein Speichern, etwa im privaten Modus. Sichere deine Eingaben als Datei. ",
+  el("details", {ontoggle: () => dress()}, el("summary", {}, "So wird gerechnet"), el("p", {}, `Gewinne nach „zuerst gekauft, zuerst verkauft“, mit Gebühren. Aktien und Rohstoffe folgen Futures oder Token und können leicht vom Börsenkurs abweichen.${asset("3SIL").src === "boerse" ? " 3SIL: Börsenkurs, 15 Minuten verzögert, Data by Sparcero." : ""} Keine Steuer- oder Anlageberatung.`)));
+function openChart(k) { try { sessionStorage.setItem("halvora-open", k); } catch (e) {} [...parent.document.querySelectorAll("a")].find(a => /\/chart\/?$/.test(new URL(a.href, parent.location.href).pathname))?.click(); }
+
+// ---- Höhe an den Inhalt anpassen, Dialoge dort zeigen, wo gerade gelesen wird
+function dress() { if (dialog) return; try { const f = frameElement, h = Math.max($("root").scrollHeight, 420) + 4; if (Math.abs(f.offsetHeight - h) > 2) { f.style.setProperty("height", h + "px", "important"); for (let p = f.parentElement, i = 0; p && i < 2; p = p.parentElement, i++) { p.style.height = "auto"; p.style.flex = "none"; } } } catch (e) {} }
+const sight = () => { try { return Math.max(0, (parent.innerWidth > 767 ? 0 : 58) - frameElement.getBoundingClientRect().top); } catch (e) { return 0; } };
+addEventListener("resize", () => { clearTimeout(dress.t); dress.t = setTimeout(() => S.tx.length && !dialog ? draw() : dress(), 150); });
+// Im Dialog liegt die Seite über der ganzen App. Der Inhalt bleibt dabei optisch an seiner Stelle.
+function cover(on) {
+  try {
+    const f = frameElement, box = f.getBoundingClientRect(), root = $("root"), put = (k, v) => v == null ? f.style.removeProperty(k) : f.style.setProperty(k, v, "important");
+    if (on) { cover.h = box.height; f.parentElement.style.minHeight = box.height + "px"; Object.assign(root.style, {position: "absolute", left: box.left + "px", top: box.top + "px", width: box.width + "px"}); for (const [k, v] of Object.entries({position: "fixed", inset: "0", width: "100%", height: "100%", "max-width": "none", "z-index": "1000001"})) put(k, v); }
+    else { for (const k of ["position", "inset", "width", "max-width", "z-index"]) put(k); put("height", cover.h + "px"); f.parentElement.style.minHeight = ""; Object.assign(root.style, {position: "", left: "", top: "", width: ""}); }
+  } catch (e) {}
+}
+function modal(title, ...kids) {
+  shut(); dialog = el("div", {id: "dlg", aria: {role: "dialog", modal: true, label: title}}, el("div", {className: "row"}, el("h2", {}, title), el("div", {className: "sp"}), el("button", {className: "ic", aria: {label: "Schließen"}, onclick: shut}, icon("x"))), ...kids);
+  cover(true); document.body.append(el("div", {id: "veil", onpointerdown: e => { if (e.target.id === "veil") shut(); }}, dialog));
+}
+function shut() { if (!dialog) return; $("veil").remove(); dialog = null; cover(false); draw(); }
+addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
+let gone = 0; function toast(text, label, act) { $("toast")?.remove(); clearTimeout(gone); const t = el("div", {id: "toast", aria: {role: "status"}}, text, label ? el("button", {onclick: () => { t.remove(); act(); }}, label) : null); document.body.append(t); let h = 700; try { h = parent.innerHeight; } catch (e) {} t.style.top = Math.min(sight() + h - 130, document.documentElement.scrollHeight - 60) + "px"; gone = setTimeout(() => t.remove(), 6000); }
+function commit(tx, text) { const old = S.tx; S.tx = tx; persist(); toast(text, "Rückgängig", () => { S.tx = old; persist(); draw(); history(); }); draw(); history(); }
+const broken = tx => { const [x, q] = book(tx).bad[0] || []; return x ? `Am ${day(x.d)} würdest du ${num(x.q, 0, 8)} ${x.a} verkaufen, hattest aber nur ${num(q, 0, 8)}.` : ""; };
+function remove(x) { const tx = S.tx.filter(y => y.id !== x.id), e = broken(tx); if (e) return toast("Geht nicht: " + e); commit(tx, "Buchung gelöscht"); }
+
+function form(old, pre = {}) {
+  const X = old || {}, now = new Date(), local = d => new Date(d - new Date(d).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+  let kind = X.t || pre.t || "buy", coin = X.a || pre.a || null, cur = X.c || S.cur, typed = old ? ["q", "p"] : [], hint = "", job = 0;
+  const F = (label, props) => { const i = el("input", {autocomplete: "off", ...props}); return [el("label", {}, label, i), i]; };
+  const [L0, name] = F("Was?", {placeholder: "z. B. SOL, Bitcoin, Gold", value: coin ? `${coin} · ${asset(coin).name}` : "", spellcheck: false}), [L1, date] = F("Wann?", {type: "datetime-local", value: local(X.d || now), max: local(+now + 6e4)});
+  const [L2, q] = F("Menge", {inputMode: "decimal", placeholder: "0", value: plain(X.q)}), [L3, p] = F("Kurs je Stück", {inputMode: "decimal", placeholder: "0", value: plain(X.p)}), [L4, sum] = F("Betrag", {inputMode: "decimal", placeholder: "0", value: X.q ? plain(X.q * X.p) : ""}), [L5, fee] = F("Gebühr", {inputMode: "decimal", placeholder: "0", value: X.f ? plain(X.f) : ""}), [L6, note] = F("Notiz", {maxLength: 120, value: X.n || "", placeholder: "z. B. Bitvavo"});
+  const list = el("ul", {hidden: true, aria: {role: "listbox"}}), pick = el("div", {className: "pick"}, L0, list), out = el("div", {className: "sum"}), kinds = el("div", {className: "seg kind"}), coins = el("div", {className: "in"}, L4), much = el("div", {className: "in"}, L2), max = el("button", {className: "b s", type: "button", onclick: () => { q.value = plain(held()); touch("q"); }}, "Alles"), ok = el("button", {className: "b x go"}, old ? "Änderung speichern" : "Speichern");
+  much.append(max); fee.placeholder = "0"; const more = el("details", {open: !!(X.f || X.n)}, el("summary", {}, "Gebühr und Notiz"), el("div", {className: "f2"}, L5, L6));
+  const at = () => { const t = new Date(date.value).getTime(); return isFinite(t) ? t : NaN; }, others = () => S.tx.filter(x => x.id !== X.id), held = () => coin ? book(others().filter(x => x.a === coin && x.d <= at())).P[coin]?.q || 0 : 0;
+  function touch(k) { typed = [k, ...typed.filter(x => x !== k)].slice(0, 2); const [a, b, c] = [q, p, sum].map(i => parseNum(i.value)); if (typed.length === 2 || k !== "p") { const has = s => typed.includes(s) || s === "p" && b > 0 && typed.length < 2; if (!typed.includes("sum") && has("q") && has("p")) sum.value = a >= 0 && b >= 0 ? plain(a * b) : ""; else if (!typed.includes("q") && has("p") && has("sum")) q.value = b > 0 && c >= 0 ? plain(c / b) : ""; else if (!typed.includes("p") && a > 0 && c >= 0) p.value = plain(c / a); } if (k === "p") hint = ""; show(); }
+  async function suggest() {  // Kurs vom gewählten Tag vorschlagen, solange nichts Eigenes drinsteht
+    const t = at(), me = ++job; if (!coin || !isFinite(t) || t < BIRTH || typed.includes("p") || typed.includes("q") && typed.includes("sum")) return; let u = null;
+    if (Date.now() - t < 36e5) u = quote(coin)?.now ?? null;
+    if (u == null) { if (asset(coin).src === "cash") u = coin === "EUR" ? fxAt(t) : 1; else { hint = "Kurs wird gesucht …"; show(); try { const c = await closes(coin, t - 4 * DAY, Math.min(Math.floor(t / DAY) * DAY + DAY - 1, Date.now())); u = c.length ? c[c.length - 1][1] : null; } catch (e) {} } }
+    if (me !== job || typed.includes("p")) return; hint = u ? (Date.now() - t < 36e5 ? "Aktueller Kurs eingesetzt." : "Tagesschluss eingesetzt.") + " Trage am besten deinen echten Kurs ein." : "Kein Kurs gefunden, bitte selbst eintragen."; if (u) { p.value = plain(+conv(u, "USD", cur, t).toPrecision(7)); const a = parseNum(q.value), c = parseNum(sum.value); if (typed[0] === "sum" && c > 0) q.value = plain(c / parseNum(p.value)); else if (a > 0) sum.value = plain(a * parseNum(p.value)); } show();
+  }
+  const get = () => ({id: X.id || Date.now(), t: kind, a: coin, d: at(), q: parseNum(q.value), p: p.value.trim() ? parseNum(p.value) : kind === "in" ? 0 : NaN, c: cur, f: fee.value.trim() ? parseNum(fee.value) : 0, n: note.value.trim()});
+  const wrong = x => !x.a ? "Wähle aus, was du gekauft hast." : !isFinite(x.d) ? "Das Datum fehlt." : x.d < BIRTH ? "Prüfe bitte das Jahr beim Datum." : x.d > Date.now() + 12e4 ? "Das Datum liegt in der Zukunft." : !(x.q > 0) ? "Trage einen Betrag oder eine Menge ein." : !(x.p > 0) && !(kind === "in" && x.p === 0) ? "Trage den Kurs ein." : !(x.f >= 0) ? "Die Gebühr ist keine Zahl." : broken([...others(), x]);
+  function show(strict) {
+    const x = get(), e = wrong(x), u = cur === "EUR" ? " €" : " $"; kinds.replaceChildren(...Object.entries(TYPE).map(([k, n]) => el("button", {type: "button", aria: {pressed: k === kind}, onclick: () => { kind = k; show(); }}, n)));
+    coins.querySelector(".seg")?.remove(); coins.append(seg({EUR: "€", USD: "$"}, cur, k => { cur = k; if (!typed.includes("p")) { p.value = ""; suggest(); } show(); })); max.hidden = kind !== "sell" || !coin;
+    pick.querySelector(":scope>.lo")?.remove(); if (coin) pick.append(logo(coin)); ok.textContent = old ? "Änderung speichern" : TYPE[kind] + " speichern";
+    L3.firstChild.data = kind === "in" ? "Kurs (leer = kostenlos)" : "Kurs je Stück"; out.replaceChildren(...(x.a && x.q > 0 && x.p >= 0 ? [el("div", {}, `${TYPE[kind]}: `, el("b", {}, `${num(x.q, 0, 8)} ${x.a}`), ` zu ${num(x.p, digits(x.p))}${u} = `, el("b", {}, num(x.q * x.p) + u), x.f ? `${kind === "sell" ? " minus" : " plus"} ${num(x.f)}${u} Gebühr` : "")] : []),
+      e && (strict || x.a && x.q > 0 && x.p >= 0) ? el("div", {className: "err"}, e) : hint ? el("div", {className: "mute"}, hint) : kind === "sell" && coin ? el("div", {className: "mute"}, `Bestand an diesem Tag: ${num(held(), 0, 8)} ${coin}`) : !x.a || !(x.q > 0) ? el("div", {className: "mute"}, "Betrag oder Menge reicht, den Rest rechnet Halvora aus.") : ""); dress();
+  }
+  let hits = [], sel = 0;
+  function choose(k) { coin = k; name.value = `${k} · ${asset(k).name}`; list.hidden = true; if (!typed.includes("p")) p.value = ""; hint = ""; show(); suggest(); }
+  function find() {
+    const t = name.value.trim().toUpperCase(), own = new Set(S.tx.map(x => x.a)), all = Object.keys(ASSET).sort((a, b) => own.has(b) - own.has(a)); hits = all.filter(k => !t || k.startsWith(t) || ASSET[k].name.toUpperCase().includes(t)).sort((a, b) => (b === t) - (a === t)).slice(0, 30);
+    const extra = /^[A-Z0-9]{1,12}$/.test(t) && !ASSET[t] ? t : null; if (extra) hits.push(extra); sel = Math.min(sel, Math.max(hits.length - 1, 0));
+    list.replaceChildren(...hits.map((k, i) => el("li", {aria: {role: "option", selected: i === sel}, onpointerdown: e => { e.preventDefault(); k === extra ? other(k) : choose(k); }}, k === extra ? el("div", {}, `„${k}“ bei Binance suchen`) : [logo(k), el("div", {}, k, " ", el("small", {}, ASSET[k].name))]))); list.hidden = !hits.length;
+  }
+  async function other(k) { list.hidden = true; hint = `Suche ${k} …`; show(); let j = null; try { j = await binance("ticker/24hr?type=MINI&symbol=" + k + "USDT"); } catch (e) {} asset(k); if (j) LIVE[k] = {now: +j.lastPrice, before: +j.openPrice, at: Date.now(), rest: 1}; choose(k); if (!j) { hint = `Für ${k} gibt es keinen Live-Kurs. Du kannst ihn später selbst eintragen.`; show(); } }
+  name.onfocus = () => { name.select(); find(); }; name.oninput = () => { coin = null; sel = 0; find(); show(); }; name.onblur = () => setTimeout(() => list.hidden = true, 150);
+  name.onkeydown = e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % (hits.length || 1); find(); } else if (e.key === "Enter" && !list.hidden && hits[sel]) { e.preventDefault(); ASSET[hits[sel]] ? choose(hits[sel]) : other(hits[sel]); q.focus(); } else if (e.key === "Escape" && !list.hidden) { e.stopPropagation(); list.hidden = true; } };
+  q.oninput = () => touch("q"); p.oninput = () => touch("p"); sum.oninput = () => touch("sum"); fee.oninput = note.oninput = () => show(); date.onchange = () => { if (!typed.includes("p")) p.value = ""; suggest(); show(); };
+  ok.onclick = () => { const x = get(); if (wrong(x)) return show(true); shut(); commit([...others(), x], old ? "Änderung gespeichert" : TYPE[kind] + " gespeichert"); };
+  modal(old ? "Buchung ändern" : "Neue Buchung", kinds, el("div", {className: "stack"}, pick, el("div", {className: "f2"}, coins, much), el("div", {className: "f2 when"}, L3, L1), more), out, ok);
+  for (const i of [q, p, sum, fee, note]) i.onkeydown = e => { if (e.key === "Enter") ok.click(); };
+  show(); if (coin && !old) suggest(); if (!coin) { try { if (parent.innerWidth > 767) name.focus({preventScroll: true}); } catch (e) {} }
+}
+function manual(k) {
+  const i = el("input", {inputMode: "decimal", value: S.manual[k] ? plain(S.manual[k].p) : "", placeholder: "0"}), e = el("div", {className: "err"});
+  modal(`Kurs für ${k}`, el("p", {className: "mute"}, "Halvora findet für diesen Wert keinen Live-Kurs. Dein Kurs gilt, bis du ihn änderst."), el("label", {}, `Aktueller Kurs in ${S.cur === "EUR" ? "€" : "$"}`, i), e, el("button", {className: "b x", style: "width:100%;margin-top:14px", onclick: () => { const p = parseNum(i.value); if (!(p > 0)) return e.textContent = "Bitte eine Zahl eintragen."; S.manual[k] = {p, c: S.cur}; persist(); shut(); }}, "Speichern"));
+}
+
+// ---- Sicherung: eine Datei für Excel und zum Wiedereinlesen
+const HEAD = ["Datum", "Art", "Wert", "Menge", "Kurs", "Währung", "Gebühr", "Notiz"], cell = t => { t = String(t ?? ""); if (/^[=+@\-\t]/.test(t) && isNaN(parseNum(t))) t = "'" + t; return /[;"\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+const stamp = t => { const d = new Date(t), z = n => String(n).padStart(2, "0"); return `${z(d.getDate())}.${z(d.getMonth() + 1)}.${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`; };
+const csv = () => [HEAD, ...order(S.tx).map(x => [stamp(x.d), TYPE[x.t], x.a, plain(x.q), plain(x.p), x.c, plain(x.f || 0), x.n]), ...Object.entries(S.manual).map(([k, m]) => ["", "Eigener Kurs", k, "", plain(m.p), m.c, "", ""])].map(r => r.map(cell).join(";")).join("\r\n");
+function split2(line, s) { const out = []; let c = "", q = false; for (let i = 0; i < line.length; i++) { const x = line[i]; if (q) { if (x === '"') { if (line[i + 1] === '"') { c += x; i++; } else q = false; } else c += x; } else if (x === '"') q = true; else if (x === s) { out.push(c); c = ""; } else c += x; } out.push(c); return out; }
+function parse(text) {
+  const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(l => l.trim()), tx = [], man = {}, bad = []; if (!lines.length) return {tx, man, bad: ["Kein Inhalt gefunden."]};
+  const s = [";", "\t", ","].find(c => lines[0].split(c).length >= 6); const h = s ? split2(lines[0], s).map(x => x.trim()) : []; if (!["Datum", "Art", "Wert", "Menge", "Kurs"].every(x => h.includes(x))) return {tx, man, bad: ["Das ist keine Halvora-Sicherung. Die erste Zeile muss Datum, Art, Wert, Menge und Kurs enthalten."]};
+  lines.slice(1).forEach((l, i) => { const r = Object.fromEntries(split2(l, s).map((x, j) => [h[j], x.trim()])), a = r.Wert?.toUpperCase(), c = r["Währung"] === "USD" ? "USD" : "EUR"; if (r.Art === "Eigener Kurs") { const p = parseNum(r.Kurs); if (a && p > 0) man[a] = {p, c}; return; }
+    const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\D+(\d{1,2}):(\d{2}))?/.exec(r.Datum || ""), t = Object.keys(TYPE).find(k => TYPE[k].toLowerCase() === r.Art?.toLowerCase()), d = m ? new Date(+m[3], m[2] - 1, +m[1], +(m[4] ?? 12), +(m[5] ?? 0)).getTime() : NaN, q = parseNum(r.Menge), p = r.Kurs ? parseNum(r.Kurs) : 0;
+    if (!t || !a || !isFinite(d) || d < BIRTH || !(q > 0) || !(p >= 0)) return bad.push(`Zeile ${i + 2} ist unvollständig.`); tx.push({id: Date.now() + i, t, a, d, q, p, c, f: parseNum(r["Gebühr"] || "0") || 0, n: (r.Notiz || "").replace(/^'(?=[=+@-])/, "").slice(0, 120)}); });
+  return {tx, man, bad};
+}
+function backup() {
+  const say = el("div", {className: "sum", hidden: true}), box = el("textarea", {placeholder: "Kopierte Sicherung hier einfügen", spellcheck: false}), file = el("input", {type: "file", accept: ".csv,text/csv,text/plain", hidden: true}), tell = (t, bad) => { say.hidden = false; say.className = "sum" + (bad ? " err" : ""); say.textContent = t; dress(); };
+  const done = () => { S.saved = Date.now(); S.changed = Math.min(S.changed, S.saved); persist(false); };
+  const take = mode => { const r = parse(box.value); if (r.bad.length) return tell(r.bad.slice(0, 3).join(" "), true); const same = x => [x.t, x.a, Math.floor(x.d / 6e4), +x.q.toPrecision(8), +x.p.toPrecision(8)].join(), have = new Set(mode === "add" ? S.tx.map(same) : []), fresh = r.tx.filter(x => !have.has(same(x))), tx = mode === "add" ? [...S.tx, ...fresh] : r.tx, e = broken(tx); if (!r.tx.length) return tell("Keine Buchungen gefunden.", true); if (e) return tell(e, true); shut(); Object.assign(S.manual, r.man); HIST = {}; commit(tx, fresh.length ? `${fresh.length} Buchung${fresh.length === 1 ? "" : "en"} eingelesen` : "Alles war schon vorhanden"); poll(); };
+  file.onchange = async () => { if (file.files[0]) { box.value = await file.files[0].text(); const r = parse(box.value); tell(r.bad[0] || `${r.tx.length} Buchungen gefunden. Wähle jetzt „Hinzufügen“ oder „Alles ersetzen“.`, r.bad.length); } };
+  const full = S.tx.length > 0;
+  modal("Sichern und übertragen", el("div", {className: "stack", style: "margin-top:12px"}, full ? el("div", {className: "stack"}, el("p", {className: "mute", style: "margin:0"}, "Sichert alle Buchungen. Die Datei öffnet sich auch in Excel."), el("div", {className: "row"}, el("button", {className: "b x", onclick: () => { const a = el("a", {href: URL.createObjectURL(new Blob(["\uFEFF" + csv()], {type: "text/csv"})), download: `halvora-portfolio-${new Date().toISOString().slice(0, 10)}.csv`}); document.body.append(a); a.click(); a.remove(); done(); tell("Datei gespeichert. Leg sie an einem sicheren Ort ab, etwa in iCloud Drive."); }}, "Als Datei speichern"),
+      el("button", {className: "b", onclick: async () => { const t = csv(); try { await navigator.clipboard.writeText(t); } catch (e) { box.value = t; box.focus(); box.select(); try { document.execCommand("copy"); } catch (x) {} } done(); tell("Kopiert. Füge es auf dem anderen Gerät hier wieder ein oder speichere es in deinen Notizen."); }}, "Kopieren"))) : null,
+    el("h3", {style: "margin:18px 0 0;font-size:16px"}, "Einlesen"), el("p", {className: "mute", style: "margin:4px 0 0"}, "Wähle eine Sicherung aus oder füge kopierten Text ein."), el("button", {className: "b", onclick: () => file.click()}, "Datei auswählen"), file, box,
+    el("div", {className: "row"}, el("button", {className: "b x", onclick: () => take("add")}, full ? "Hinzufügen" : "Einlesen"), full ? el("button", {className: "b r", onclick: () => take("all")}, "Alles ersetzen") : null), say));
+}
+
+draw(); history(); poll(); setInterval(() => { poll(); fine(); try { bus?.postMessage({ask: 1}); } catch (e) {} }, 30000); shell({halvora: "portfolio-get"});
+</script>
