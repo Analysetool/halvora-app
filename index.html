@@ -17,8 +17,8 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:#0e131a;color:#e7ebf2;font:17px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}
 [hidden]{display:none!important}
-/* iOS startet installierte Apps um die Höhe der Statusleiste zu kurz und lässt unten einen leeren Streifen. Ist die Seite genau um diese Höhe länger, wächst die App auf den ganzen Bildschirm. Nur installiert, in Safari wäre sie zu hoch. */
-html.app,html.app body{height:auto;min-height:calc(100% + env(safe-area-inset-top,0px));overscroll-behavior:none}html.app body{min-height:calc(100vh + env(safe-area-inset-top,0px))}
+/* iOS startet installierte Apps um die Höhe der Statusleiste zu kurz und lässt unten einen leeren Streifen. Ist die Seite so hoch wie der ganze Bildschirm, wächst die App mit. Nur installiert, in Safari wäre sie zu hoch. */
+@media (display-mode:standalone),(display-mode:fullscreen){html{height:auto;min-height:calc(100% + env(safe-area-inset-top,0px));min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)));overscroll-behavior:none}body{height:auto}}
 iframe{position:fixed;left:-6px;width:calc(100% + 12px);top:calc(env(safe-area-inset-top,0px) - 6px);height:calc(100% - env(safe-area-inset-top,0px) + 6px);clip-path:inset(6px 6px 0);border:0;background:#0e131a}
 .full{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center;background:#0e131a;overflow:auto}
 .full img{width:min(64vw,300px);height:auto}
@@ -46,7 +46,6 @@ const HALVORA = "https://halvora.streamlit.app";
 const $ = id => document.getElementById(id), ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/mac/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 let frame, prompt;
-document.documentElement.classList.toggle("app", installed);
 function start() {
   $("welcome").hidden = true; $("wait").hidden = false; $("retry").hidden = true; $("note").textContent = "Wird geöffnet …";
   if (!navigator.onLine) return offline();
