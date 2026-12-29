@@ -1,6 +1,6 @@
 // Bewahrt Portfolio, Chart-Zeichnungen und die eigenen Listen in der App auf diesem Gerät auf. Es wird nirgendwohin geschickt.
 addEventListener("message", e => {
-  if (!/^https:\/\/halvora[a-z0-9-]*\.streamlit\.app$/.test(e.origin)) return;
+  if (!/^https:\/\/(halvora|readthecycle)[a-z0-9-]*\.streamlit\.app$/.test(e.origin)) return;
   const [what, act] = String(e.data?.halvora).split("-"), KEY = {portfolio: "halvora-portfolio", chart: "halvora-chart-2", listen: "halvora-listen"}[what], read = t => { try { return JSON.parse(t) || {}; } catch (x) { return {}; } };
   if (!KEY) return;
   let old = null; try { old = localStorage.getItem(KEY); } catch (x) {}

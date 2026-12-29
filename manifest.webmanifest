@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Halvora",
-  "short_name": "Halvora",
+  "name": "ReadTheCycle",
+  "short_name": "ReadTheCycle",
   "description": "Bitcoin auf einen Blick: Risk-Score, Charts und Marktzyklus.",
   "lang": "de",
   "start_url": "./?app",
