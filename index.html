@@ -67,7 +67,7 @@ function start(where) {
   if (!navigator.onLine) return offline();
   if (frame) frame.remove();
   frame = document.createElement("iframe");
-  frame.title = "ReadTheCycle"; frame.allow = "fullscreen; clipboard-write"; frame.src = APP + (where || "/") + "?embed=true&embed_options=" + (look === "hell" ? "light_theme" : "dark_theme");
+  frame.title = "ReadTheCycle"; frame.allow = "fullscreen; clipboard-write; web-share"; frame.src = APP + (where || "/") + "?embed=true&embed_options=" + (look === "hell" ? "light_theme" : "dark_theme");
   frame.onload = () => $("wait").hidden = true;
   document.body.prepend(frame);
   setTimeout(() => { if (!$("wait").hidden) $("note").textContent = "ReadTheCycle wacht gerade auf. Das kann etwas dauern."; }, 6000);
