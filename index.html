@@ -33,7 +33,10 @@ a{color:#8b96a8;font-size:15px}
 </style>
 <script>
 // Hell oder dunkel: gewählt wird in der App im Menü, hier liegt nur die Kopie. Steht im Kopf, damit beim Öffnen nichts aufblitzt
-const LOOK = "readthecycle-farben"; let look = "dunkel"; try { if (localStorage.getItem(LOOK) === "hell") look = "hell"; } catch (e) {}
+const LOOK = "readthecycle-farben"; let look = "hell";
+try {  // Neue Besucher: hell. Wer die App schon hatte und nichts gewählt hat, behält die dunkle Fassung
+  look = localStorage.getItem(LOOK) || (navigator.serviceWorker?.controller || Object.keys(localStorage).some(k => k.startsWith("halvora-")) ? "dunkel" : "hell"); localStorage.setItem(LOOK, look);
+} catch (e) {}
 function paint() {
   document.documentElement.classList.toggle("hell", look === "hell"); document.documentElement.style.colorScheme = look === "hell" ? "light" : "dark";
   document.querySelector("meta[name=theme-color]").content = look === "hell" ? "#f3f5f9" : "#0e131a";
