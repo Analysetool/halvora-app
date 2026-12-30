@@ -27,7 +27,20 @@ h1{margin:0;font-size:26px;line-height:1.2;max-width:20ch;text-wrap:balance}
 button,a.b{font:inherit;font-weight:600;border:0;border-radius:12px;padding:13px 22px;background:#6ea8fe;color:#0e131a;cursor:pointer;text-decoration:none}
 a{color:#8b96a8;font-size:15px}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* Hell: Der Streifen hinter Uhrzeit und Akku bleibt dunkel, weil iOS sie in installierten Apps immer weiß schreibt */
+.hell .full{background:#f3f5f9;color:#151d29}.hell .full p{color:#3f4b5f}.hell .full a:not(.b){color:#546074}.hell iframe{background:#f3f5f9}.hell button{background:#1c5fd1;color:#fff}.hell :focus-visible{outline-color:#1c5fd1}
+.hell .full{top:env(safe-area-inset-top,0px)}
 </style>
+<script>
+// Hell oder dunkel: gewählt wird in der App im Menü, hier liegt nur die Kopie. Steht im Kopf, damit beim Öffnen nichts aufblitzt
+const LOOK = "readthecycle-farben"; let look = "dunkel"; try { if (localStorage.getItem(LOOK) === "hell") look = "hell"; } catch (e) {}
+function paint() {
+  document.documentElement.classList.toggle("hell", look === "hell"); document.documentElement.style.colorScheme = look === "hell" ? "light" : "dark";
+  document.querySelector("meta[name=theme-color]").content = look === "hell" ? "#f3f5f9" : "#0e131a";
+  for (const i of document.querySelectorAll("img[src^=logo]")) i.src = look === "hell" ? "logo-hell.svg" : "logo.svg";
+}
+paint(); addEventListener("DOMContentLoaded", paint);
+</script>
 </head>
 <body>
 <main class="full" id="welcome" hidden>
@@ -46,18 +59,23 @@ const APP = "https://readthecycle.streamlit.app";
 const $ = id => document.getElementById(id), ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/mac/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 let frame, prompt;
-function start() {
+function start(where) {
   $("welcome").hidden = true; $("wait").hidden = false; $("retry").hidden = true; $("note").textContent = "Wird geöffnet …";
   if (!navigator.onLine) return offline();
   if (frame) frame.remove();
   frame = document.createElement("iframe");
-  frame.title = "ReadTheCycle"; frame.allow = "fullscreen; clipboard-write"; frame.src = APP + "/?embed=true";
+  frame.title = "ReadTheCycle"; frame.allow = "fullscreen; clipboard-write"; frame.src = APP + (where || "/") + "?embed=true&embed_options=" + (look === "hell" ? "light_theme" : "dark_theme");
   frame.onload = () => $("wait").hidden = true;
   document.body.prepend(frame);
   setTimeout(() => { if (!$("wait").hidden) $("note").textContent = "ReadTheCycle wacht gerade auf. Das kann etwas dauern."; }, 6000);
 }
 function offline() { $("note").textContent = "Du bist offline. ReadTheCycle braucht Internet für aktuelle Kurse."; $("retry").hidden = false; }
-$("open").onclick = $("retry").onclick = start;
+$("open").onclick = $("retry").onclick = () => start();
+addEventListener("message", e => {  // Schalter in der App: merken, umfärben, dieselbe Seite neu öffnen
+  if (!/^https:\/\/(halvora|readthecycle)[a-z0-9-]*\.streamlit\.app$/.test(e.origin) || e.data?.halvora !== "farben-set" || !["hell", "dunkel"].includes(e.data.data)) return;
+  look = e.data.data; try { localStorage.setItem(LOOK, look); } catch (x) {} paint(); e.source.postMessage({halvora: "farben-ok"}, e.origin);
+  start(/^[a-z-]{1,30}$/.test(e.data.page || "") ? "/" + e.data.page : "");
+});
 addEventListener("online", () => { if (!$("retry").hidden) start(); });
 $("imprint").href = APP + "/impressum";
 $("how").textContent = ios ? "Öffne diese Seite in Safari, tippe auf Teilen und dann auf „Zum Home-Bildschirm“." :
